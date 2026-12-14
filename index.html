@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Retention Terminal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background:#07070f; color:#f0f0fa; font-family:ui-monospace,Menlo,Consolas,monospace;
+         background-image:linear-gradient(#16162a 1px,transparent 1px),linear-gradient(90deg,#16162a 1px,transparent 1px);
+         background-size:64px 64px; min-height:100vh; padding:4vh 5vw; }
+  .bar { height:10px; background:linear-gradient(90deg,#ff2d46,#00e5ff,#39ff8c); margin:-4vh -5vw 6vh; }
+  h1 { font-size:clamp(2.6rem,9vw,7rem); line-height:.95; letter-spacing:-.02em; text-transform:uppercase; }
+  h1 span { color:#ff2d46; }
+  .sub { color:#00e5ff; font-size:clamp(1.1rem,3vw,1.8rem); margin:1.2rem 0 3rem; }
+  .term { background:#101020; border:3px solid #00e5ff; border-radius:18px; padding:2rem;
+          font-size:clamp(.95rem,2.4vw,1.35rem); line-height:1.9; overflow-x:auto; white-space:pre;
+          box-shadow:0 0 60px rgba(0,229,255,.25); }
+  .cmd { color:#39ff8c; } .dim { color:#9696af; } .hot { color:#ff2d46; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.2rem; margin-top:3rem; }
+  .card { background:#101020; border:2px solid #2a2a4a; border-radius:16px; padding:1.6rem; }
+  .card b { display:block; font-size:1.3rem; margin-bottom:.6rem; }
+  .card:nth-child(1) b{color:#00e5ff} .card:nth-child(2) b{color:#39ff8c} .card:nth-child(3) b{color:#ff2d46}
+  img { width:100%; border-radius:16px; margin-top:3rem; border:2px solid #2a2a4a; }
+  footer { color:#9696af; margin-top:3rem; font-size:.95rem; }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<h1>Retention<br><span>Terminal</span></h1>
+<p class="sub">YouTube retention. No Studio. No clicking.</p>
+<div class="term"><span class="cmd">$ python3 retention.py report --days 28</span>
+Ranked (real audience, 10+ views):
+  1.  <span class="hot">99.0%</span>       96 views  Muse AI Social workflow
+  2.  90.5%      412 views  JiDion reaction
+  3.  71.2%      128 views  GTA 6 sucks
+<span class="dim">Thin samples, not meaningful (under 10 views):
+      100.0%        1 views  one viewer stayed</span></div>
+<div class="grid">
+  <div class="card"><b>Sign in once</b>You approve it yourself in your own browser. No password ever touches this program.</div>
+  <div class="card"><b>Then it pulls itself</b>Retention and views from the official YouTube Analytics API, ranked, thin samples separated.</div>
+  <div class="card"><b>Numbers only</b>It cannot do everything Studio does. Copyright, monetization, end screens stay in Studio.</div>
+</div>
+<img src="images/retention-curve.png" alt="Retention curve">
+<img src="images/sign-in-once.png" alt="Sign in once">
+<footer>Python 3 standard library only. Token stored locally, mode 600, outside the repo.</footer>
+</body>
+</html>
