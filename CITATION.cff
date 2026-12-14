@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "YouTube Retention Terminal"
+authors:
+  - name: "MuseAiBot"
+version: 1.0.0
+date-released: 2026-12-13
+license: MIT
