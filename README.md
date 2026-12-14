@@ -18,12 +18,11 @@ python3 retention.py demo
 
 ## One-time setup
 
-1. In Google Cloud Console, signed in as yourself, create a project.
+1. In Google Cloud Console, signed in as the account that owns the channel, create a **Personal mode** project. Personal mode needs no verification and has no 7-day token expiry. Fallback: External app published to In production before sign-in, because Testing mode refresh tokens expire after 7 days.
 2. Enable **YouTube Analytics API** and **YouTube Data API v3**.
-3. OAuth consent screen: External. Add yourself as a test user.
-4. Credentials, Create OAuth client ID, **Desktop app**.
-5. Download the JSON and save it as `~/.config/youtube-retention-terminal/client_secrets.json`.
-6. Sign in once, yourself, in your own browser:
+3. Create an OAuth client ID, type **Desktop app**.
+4. Download the JSON and save it as `~/.config/youtube-retention-terminal/client_secrets.json`.
+5. Sign in once, yourself, in your own browser:
 
 ```bash
 python3 retention.py auth
@@ -52,7 +51,8 @@ Retention percent is the YouTube Analytics API metric `averageViewPercentage`. T
 ## Limits, plain
 
 - Numbers only. Copyright, monetization, end screens, and Studio settings are not in this program.
-- An unverified Google app in testing mode can expire refresh tokens after 7 days. If that happens, run `auth` again. Publishing the consent screen stops the expiry.
+- Analytics data lags Studio, typically 48 to 72 hours. Recent days may be missing.
+- External app in Testing mode expires refresh tokens after 7 days. Personal mode avoids that. If a token ever expires, run `auth` again.
 - Python 3 standard library only. Nothing to install.
 
 ## Tests
